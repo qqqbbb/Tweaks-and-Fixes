@@ -42,10 +42,10 @@ namespace Tweaks_Fixes
                     if (resolutions[i].width == Main.configMain.screenRes.width && resolutions[i].height == Main.configMain.screenRes.height)
                     {
                         Screen.SetResolution(Main.configMain.screenRes.width, Main.configMain.screenRes.height, Main.configMain.screenRes.fullscreen);
+                        Main.logger.LogMessage("Resolution fixed " + Screen.currentResolution.width);
                         break;
                     }
                 }
-                Main.logger.LogMessage("Resolution fixed " + Screen.currentResolution.width);
             }
         }
 

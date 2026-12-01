@@ -202,6 +202,7 @@ namespace Tweaks_Fixes
         public static ConfigEntry<bool> respawnCrashPowder;
         public static ConfigEntry<bool> disableSlowFlashes;
         public static ConfigEntry<bool> simplifyBagUI;
+        public static ConfigEntry<bool> lockerDoorAnim;
 
 
         public static ConfigEntry<bool> disableIonCubeFabricator;
@@ -213,7 +214,9 @@ namespace Tweaks_Fixes
 
         public static void Bind()
         {  // “ ” ‛ ’
-            simplifyBagUI = Main.configToEdit.Bind("MISC", "Simplify carry-all UI", false, "Some users report bugs when this is enabled and carry-all bag dropped in cyclops.");
+           // BASE CREATURES CYCLOPS EQUIPMENT FRAGMENTS ITEMS  LIFE POD  MENU BUTTONS  MISC PDA PLANTS PLAYER  PLAYER MOVEMENT  TOOLS UI VEHICLES VISUAL
+            lockerDoorAnim = Main.configToEdit.Bind("VISUAL", "Locker door animation", true);
+            simplifyBagUI = Main.configToEdit.Bind("UI", "Simplify carry-all UI", false, "Some users report bugs when this is enabled and carry-all bag dropped in cyclops.");
             disableSlowFlashes = Main.configToEdit.Bind("VISUAL", "Do not slow down particle effects when ‛Lightning flashes’ setting is on", false);
             respawnCrashPowder = Main.configToEdit.Bind("CREATURES", "Respawn sulfur in sulfur plant when crashfish respawns", false);
             medkitProdMult = Main.configToEdit.Bind("MISC", "First aid kit production time multiplier", 1f);

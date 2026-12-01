@@ -162,7 +162,8 @@ namespace Tweaks_Fixes
             {
                 sign.transform.localPosition = new Vector3(-.31f, -.02f, .45f);
                 sign.transform.localEulerAngles = new Vector3(90f, 0f, 0f);
-                lockerTr.gameObject.AddComponent<DecoLockerMyController>();
+                if (ConfigToEdit.lockerDoorAnim.Value)
+                    lockerTr.gameObject.AddComponent<DecoLockerMyController>();
             }
             Constructable c = sign.GetComponent<Constructable>();
             //if (c == null)
@@ -340,7 +341,7 @@ namespace Tweaks_Fixes
                     {
                         //Main.logger.LogMessage("StorageContainer CreateContainer found door " + __instance.prefabRoot.name);
                         labelledLockers.Add(__instance);
-                        UWE.CoroutineHost.StartCoroutine(AddLabel(doorRight, 0, __instance.transform));
+                        UWE.CoroutineHost.StartCoroutine(AddLabel(doorRight, DoorType.Locker, __instance.transform));
                     }
                 }
                 //AddDebug("CreateContainer !!!");
@@ -567,6 +568,7 @@ namespace Tweaks_Fixes
             {
                 if (!ConfigToEdit.newStorageUI.Value)
                     return;
+
                 //AddDebug("uGUI_SignInput OnDeselect " + __instance.stringDefaultLabel);
                 if (__instance.stringDefaultLabel == "SmallLockerDefaultLabel")
                 {

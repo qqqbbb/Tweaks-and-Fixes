@@ -150,7 +150,7 @@ namespace Tweaks_Fixes
                 Transform door = __instance.transform.Find("model/submarine_locker_02/submarine_locker_02_door");
                 if (door)
                 {
-                    //AddDebug("SmallLocker Open ");
+                    //AddDebug("OpenWallLocker ");
                     ColoredLabel cl = __instance.GetComponentInChildren<ColoredLabel>(true);
                     if (cl)
                         cl.transform.SetParent(door.transform);
@@ -189,7 +189,7 @@ namespace Tweaks_Fixes
                 //if (techTag && techTag.type == TechType.SmallLocker)
                 //{
                 //}
-                if (openSound == null)
+                if (ConfigToEdit.lockerDoorAnim.Value && openSound == null)
                 {
                     openSound = ScriptableObject.CreateInstance<FMODAsset>();
                     openSound.path = "event:/sub/cyclops/locker_open";
@@ -203,6 +203,9 @@ namespace Tweaks_Fixes
             [HarmonyPostfix, HarmonyPatch("Open", new Type[] { typeof(Transform) })]
             static void OpenPostfix(StorageContainer __instance, Transform useTransform)
             {
+                if (ConfigToEdit.lockerDoorAnim.Value == false)
+                    return;
+
                 TechTag techTag = __instance.GetComponent<TechTag>();
                 if (techTag == null)
                     techTag = __instance.transform.parent.GetComponent<TechTag>();
@@ -285,6 +288,9 @@ namespace Tweaks_Fixes
             [HarmonyPostfix, HarmonyPatch("OnClose")]
             static void OnClosePostfix(StorageContainer __instance)
             {
+                if (ConfigToEdit.lockerDoorAnim.Value == false)
+                    return;
+
                 TechTag techTag = __instance.GetComponent<TechTag>();
                 if (techTag == null)
                     techTag = __instance.transform.parent.GetComponent<TechTag>();

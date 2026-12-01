@@ -8,6 +8,9 @@ using Nautilus.Options.Attributes;
 using Nautilus.Utility;
 using rail;
 using Story;
+using SubnauticaRuntimeEditor.Core;
+using SubnauticaRuntimeEditor.Core.Inspector;
+using SubnauticaRuntimeEditor.Core.Inspector.Entries;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -664,6 +667,8 @@ namespace Tweaks_Fixes
                 //        AddDebug("harvest_Type " + harvestType);
                 //}
             }
+            SubnauticaRuntimeEditorCore.Instance.Inspector.Push(new InstanceStackEntry(target, target.name), true);
+
             if (disable)
             {
                 int x = (int)target.transform.position.x;

@@ -28,6 +28,7 @@ namespace Tweaks_Fixes
 
             UnityEngine.Object.Destroy(__instance.rotateTo.gameObject);
         }
+
         [HarmonyPrefix, HarmonyPatch("ToggleDoor")]
         static bool ToggleDoorPostfix(CyclopsLocker __instance)
         { // open it all the way so it does not go thru PDA
@@ -51,6 +52,7 @@ namespace Tweaks_Fixes
             }
             return false;
         }
+
         [HarmonyPrefix, HarmonyPatch("Update")]
         static bool UpdatePrefix(CyclopsLocker __instance)
         {
