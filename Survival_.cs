@@ -8,12 +8,13 @@ using System.Reflection.Emit;
 using UnityEngine;
 using UWE;
 using static ErrorMessage;
+using static VFXParticlesPool;
 
 namespace Tweaks_Fixes
 {
     class Survival_
     {
-        public static HashSet<GameObject> cookedFish = new HashSet<GameObject> { };
+        public static HashSet<EcoTarget> cookedFish = new HashSet<EcoTarget> { };
         private static bool usingMedkit;
         const float foodLowScalar = SurvivalConstants.kLowFoodThreshold / 100f;
         const float waterLowScalar = SurvivalConstants.kLowWaterThreshold / 100f;
@@ -263,18 +264,24 @@ namespace Tweaks_Fixes
         {
             public static void Postfix(EcoTarget __instance)
             {
-                if (ConfigToEdit.removeCookedFishOnReload.Value && !Main.gameLoaded && Util.IsFishCooked(__instance) && Util.IsPickupableInContainer(__instance) == false)
+                if (ConfigToEdit.removeCookedFishOnReload.Value && !Main.gameLoaded && __instance.type == EcoTargetType.DeadMeat)
                 {
-                    cookedFish.Add(__instance.gameObject);
+                    cookedFish.Add(__instance);
+                    //AddDebug("Add cookedFish " + __instance.name);
                 }
             }
         }
 
         public static void RemoveCookedFish()
         {
-            foreach (GameObject go in cookedFish)
+            foreach (EcoTarget et in cookedFish)
             {
-                Util.DestroyEntity(go);
+                //AddDebug($"RemoveCookedFish {et.name}");
+                if (Util.IsPickupableInContainer(et))
+                    continue;
+
+                if (Util.IsFishCooked(et))
+                    Util.DestroyEntity(et.gameObject);
             }
             cookedFish.Clear();
         }

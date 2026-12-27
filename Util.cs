@@ -622,6 +622,12 @@ namespace Tweaks_Fixes
             return p != null && p.inventoryItem != null;
         }
 
+        public static bool IsPickupableInContainer(GameObject go)
+        {
+            Pickupable p = go.GetComponent<Pickupable>();
+            return p != null && p.inventoryItem != null;
+        }
+
         public static bool IsAnimationPlaying(Animator animator, int layerIndex = 0)
         {
             if (animator == null || !animator.enabled || !animator.gameObject.activeInHierarchy)
